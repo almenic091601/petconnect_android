@@ -1,0 +1,24 @@
+{
+  "firestore": {
+    "rules": "firestore.rules"
+  },
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "my-petconnect",
+          "appId": "1:605648135641:android:7f5da1b05ac94e6a3ee5c8",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "my-petconnect",
+          "configurations": {
+            "android": "1:605648135641:android:7f5da1b05ac94e6a3ee5c8"
+          }
+        }
+      }
+    }
+  }
+}

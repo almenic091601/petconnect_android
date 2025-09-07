@@ -1,0 +1,47 @@
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Admins: Full access if their UID is in the /admins collection
+    function isAdmin() {
+      return exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    // Authenticated users: Can read/write their own user document
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // Announcements: Any authenticated user can read, only admins can write
+    match /announcements/{announcementId} {
+      allow read: if request.auth != null;
+      allow write: if isAdmin();
+    }
+
+    // Pet Requests: Users can read/write their own requests, admins can read/write all
+    match /petRequests/{requestId} {
+      allow read: if request.auth != null && (
+        resource.data.userId == request.auth.uid || 
+        isAdmin()
+      );
+      allow create: if request.auth != null && 
+        request.resource.data.userId == request.auth.uid;
+      allow update: if request.auth != null && (
+        resource.data.userId == request.auth.uid || 
+        isAdmin()
+      );
+      allow delete: if isAdmin();
+    }
+
+    // Tanod Reports: Allow authenticated users to read/write reports
+    match /tanod_reports/{reportId} {
+      allow read, write: if request.auth != null;
+    }
+
+    // Admins: Full access to all other documents
+    // Also allow authenticated users to read 'tanod account' collection for login
+    match /{document=**} {
+      allow read, write: if isAdmin();
+      allow read: if request.auth != null;
+    }
+  }
+} 

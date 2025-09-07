@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "605648135641",
+    "project_id": "my-petconnect",
+    "storage_bucket": "my-petconnect.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:605648135641:android:7f5da1b05ac94e6a3ee5c8",
+        "android_client_info": {
+          "package_name": "com.example.petconnect_android"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "605648135641-erint4krsssl2fs1472kpi8ujc8db8qu.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.petconnect_android",
+            "certificate_hash": "025ee6482fd8ccbe080267ec524bb578522ad76c"
+          }
+        },
+        {
+          "client_id": "605648135641-iosjpo04ic6lol7stfnd3fqkgapjkqcl.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDYqoMTU-x9j52dRBquxVMScd9eReC8OaE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "605648135641-iosjpo04ic6lol7stfnd3fqkgapjkqcl.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "605648135641-bb3l23pr2mepkcg23i6qjddjckaf96m9.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.petconnectApp"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
