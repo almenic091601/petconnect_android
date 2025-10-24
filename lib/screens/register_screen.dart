@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
@@ -296,6 +298,13 @@ class _RegisterScreenState extends State<RegisterScreen> {
         imageUrl = await storageRef.getDownloadURL();
       }
 
+      // Convert image to Base64 and store directly in Firestore
+      String? imageBase64;
+      if (_petImage != null) {
+        final bytes = await _petImage!.readAsBytes();
+        imageBase64 = base64Encode(bytes);
+      }
+
       // Upload vet-signed vaccination form if provided
       String? vaccineFormUrl;
       if (_vaccineFormImage != null) {
@@ -329,7 +338,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
         'ownerName': _ownerNameController.text,
         'ownerPhone': _ownerPhoneController.text,
         'ownerAddress': _ownerAddressController.text,
-        'imageUrl': imageUrl,
+        // 'imageUrl': imageUrl,
+        'imageUrl': imageBase64,
         'status': 'pending',
         'createdAt': FieldValue.serverTimestamp(),
         'updatedAt': FieldValue.serverTimestamp(),
@@ -455,7 +465,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
                     // Pet Type Dropdown
                     DropdownButtonFormField<String>(
-                      value: _selectedPetType,
+                      initialValue: _selectedPetType,
                       decoration: InputDecoration(
                         labelText: 'Pet Type',
                         labelStyle: const TextStyle(
@@ -609,7 +619,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
                     // Gender Dropdown
                     DropdownButtonFormField<String>(
-                      value: _selectedGender,
+                      initialValue: _selectedGender,
                       decoration: InputDecoration(
                         labelText: 'Gender',
                         border: OutlineInputBorder(
@@ -759,7 +769,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                     }
                                   });
                                 },
-                                activeColor:
+                                activeThumbColor:
                                     const Color.fromARGB(255, 1, 50, 20),
                               ),
                             ],
@@ -769,7 +779,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           // Vaccine Type Dropdown
                           if (_isVaccinated)
                             DropdownButtonFormField<String>(
-                              value: _selectedVaccineType,
+                              initialValue: _selectedVaccineType,
                               decoration: InputDecoration(
                                 labelText: 'Vaccine Type',
                                 border: OutlineInputBorder(
